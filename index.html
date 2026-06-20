@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Papa ❤️</title>
+  <!-- Google Fonts for Handwritten Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating Dust Particles Overlay -->
+  <div class="dust-container" id="dust-container"></div>
+
+  <!-- Warm Wooden Desk Background -->
+  <main class="desk-surface">
+
+    <!-- LANDING SCENE: Envelope on Desk -->
+    <section id="landing-scene" class="scene active">
+      <!-- Title Card (Torn Scrap Paper style) -->
+      <div class="landing-title-scrap">
+        <h1 class="handwritten-title">For Papa ❤️</h1>
+        <p class="handwritten-subtitle">A scrapbook of some of my favourite memories.</p>
+      </div>
+
+      <!-- Envelope Container -->
+      <div class="envelope-wrapper">
+        <div class="envelope" id="main-envelope">
+          <!-- Back Flap -->
+          <div class="envelope-back"></div>
+          
+          <!-- Letter (Folded inside, slides out) -->
+          <div class="letter-folded" id="letter">
+            <div class="letter-content">
+              <div class="letter-header">
+                <span class="stamp-postage">
+                  <svg viewBox="0 0 100 100" width="60" height="60">
+                    <rect x="5" y="5" width="90" height="90" fill="#e8dcc8" stroke="#5a4637" stroke-width="2" stroke-dasharray="4 4" rx="4"/>
+                    <path d="M 15 15 Q 50 40 85 15 Q 70 50 85 85 Q 50 65 15 85 Q 30 50 15 15 Z" fill="#9b3b3b" opacity="0.3"/>
+                    <circle cx="50" cy="50" r="15" fill="none" stroke="#5a4637" stroke-width="1.5"/>
+                    <text x="50" y="54" font-family="'Kalam', cursive" font-size="12" fill="#5a4637" text-anchor="middle">PAPA</text>
+                  </svg>
+                </span>
+                <p class="letter-date">June 21, 2026</p>
+              </div>
+              <div class="letter-body">
+                <p class="salutation">Dear Papa,</p>
+                <p>I've never been very good at putting these things into words, so I thought I'd make you something instead.</p>
+                <p>Thank you for every sacrifice, every lesson, every ride home, every conversation, and every quiet way you've shown up for our family.</p>
+                <p>Some of my happiest memories have you somewhere in the frame.</p>
+                <p>Happy Father's Day.</p>
+                <p class="valediction">Love,<br><span class="signature">Viha ❤️</span></p>
+              </div>
+              <button class="close-letter-btn" id="close-letter-btn">Fold & Put Back</button>
+            </div>
+          </div>
+
+          <!-- Left and Right flaps -->
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <!-- Bottom flap -->
+          <div class="envelope-bottom"></div>
+          
+          <!-- Top flap (opens up) -->
+          <div class="envelope-top" id="envelope-top-flap"></div>
+
+          <!-- Wax Seal (Click target) -->
+          <div class="wax-seal" id="wax-seal">
+            <div class="wax-inner">
+              <svg viewBox="0 0 100 100" class="seal-svg">
+                <!-- Base organic circle -->
+                <path d="M 50,10 C 75,9 92,25 90,50 C 88,75 75,92 50,90 C 25,88 9,75 10,50 C 11,25 25,11 50,10 Z" fill="#9b3b3b" />
+                <!-- Inner stamp detail -->
+                <circle cx="50" cy="50" r="32" fill="none" stroke="#7e2b2b" stroke-width="2" stroke-dasharray="300" id="seal-inner-circle"/>
+                <!-- Heart design inside seal -->
+                <path d="M 50,65 C 50,65 32,50 32,38 C 32,28 40,22 50,32 C 60,22 68,28 68,38 C 68,50 50,65 50,65 Z" fill="#7e2b2b"/>
+              </svg>
+            </div>
+            <div class="wax-crack-left"></div>
+            <div class="wax-crack-right"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Button after letter unfolds -->
+      <button class="open-scrapbook-btn hidden" id="open-scrapbook-btn">Open Scrapbook</button>
+
+      <!-- Scattered Desk Objects (Landing Scene Decor) -->
+      <div class="decor-item brass-clip-1" style="top: 15%; left: 8%;">
+        <svg class="paperclip" viewBox="0 0 50 150" width="20" height="60">
+          <path d="M10,120 L10,35 A25,25 0 0,1 60,35 L60,115 A18,18 0 0,1 24,115 L24,55 A10,10 0 0,1 44,55 L44,100" fill="none" stroke="#bfa37a" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="decor-item floral-tape-1" style="top: 20%; right: 12%; transform: rotate(15deg);"></div>
+      <div class="decor-item dried-flower-1" style="bottom: 12%; left: 10%; transform: rotate(-30deg);">
+        <svg viewBox="0 0 100 150" width="80" height="120">
+          <!-- Flower Stem -->
+          <path d="M50,140 Q45,90 50,30" fill="none" stroke="#7d8c72" stroke-width="2"/>
+          <!-- Sage leaves -->
+          <path d="M48,110 Q25,100 40,90 Q48,95 48,110 Z" fill="#b4c0a8" opacity="0.85"/>
+          <path d="M51,85 Q75,75 60,65 Q52,70 51,85 Z" fill="#b4c0a8" opacity="0.85"/>
+          <!-- Pressed Petals -->
+          <path d="M50,30 Q30,10 50,5 Q70,10 50,30" fill="#e8c8b4" opacity="0.75"/>
+          <path d="M50,30 Q25,35 25,20 Q40,15 50,30" fill="#e8c8b4" opacity="0.75"/>
+          <path d="M50,30 Q75,35 75,20 Q60,15 50,30" fill="#e8c8b4" opacity="0.75"/>
+          <circle cx="50" cy="22" r="6" fill="#8c6c52" opacity="0.8"/>
+        </svg>
+      </div>
+      <div class="decor-item coffee-stain-1" style="top: 8%; left: 70%;"></div>
+      <div class="decor-item doodle-star" style="top: 55%; left: 15%; transform: rotate(10deg);">⭐</div>
+      <div class="decor-item doodle-heart" style="bottom: 25%; right: 18%; transform: rotate(-15deg);">❤️</div>
+    </section>
+
+
+    <!-- SCRAPBOOK SPREAD: Memory Book Details -->
+    <section id="scrapbook-scene" class="scene">
+      <div class="scrapbook-paper">
+        <!-- Spiral rings binding down the middle -->
+        <div class="scrapbook-binding">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+        </div>
+
+        <!-- LEFT PAGE: Memory Board & Details -->
+        <div class="scrapbook-page left-page">
+          <!-- Coffee Stain background -->
+          <div class="coffee-stain-ring"></div>
+          <div class="doodle-arrow">➔</div>
+
+          <div class="page-header">
+            <h2 class="handwritten-heading">Memory Board</h2>
+            <p class="handwritten-tag">Some of our best days captured in time.</p>
+          </div>
+
+          <!-- Polaroid Grid (6 polaroids on left page, 4 on right page/clotheline/strewed) -->
+          <div class="polaroid-grid">
+            <!-- Photo 1 -->
+            <div class="polaroid-frame" style="--rotation: -2deg;">
+              <div class="washi-tape green-tape" style="top: -15px; left: 30px; transform: rotate(-10deg);"></div>
+              <div class="polaroid-img-container">
+                <img src="photo1.jpg" alt="Road Trip">
+              </div>
+              <div class="polaroid-caption">"Our favourite road trip"</div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="polaroid-frame" style="--rotation: 3deg;">
+              <div class="washi-tape floral-tape" style="top: -12px; right: 25px; transform: rotate(5deg);"></div>
+              <div class="polaroid-img-container">
+                <img src="photo2.jpg" alt="Laughing">
+              </div>
+              <div class="polaroid-caption">"Still laughing about this"</div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="polaroid-frame" style="--rotation: -4deg;">
+              <div class="washi-tape blue-tape" style="top: -15px; left: 15px; transform: rotate(-8deg);"></div>
+              <div class="polaroid-img-container">
+                <img src="photo3.jpg" alt="Family Adventures">
+              </div>
+              <div class="polaroid-caption">"Family adventures"</div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="polaroid-frame" style="--rotation: 1deg;">
+              <div class="washi-tape floral-tape" style="top: -10px; right: 40px; transform: rotate(-3deg);"></div>
+              <div class="polaroid-img-container">
+                <img src="photo4.jpg" alt="Core Memory">
+              </div>
+              <div class="polaroid-caption">"Core memory"</div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="polaroid-frame" style="--rotation: -3deg;">
+              <div class="washi-tape green-tape" style="top: -18px; left: 40px; transform: rotate(7deg);"></div>
+              <div class="polaroid-img-container">
+                <img src="photo5.jpg" alt="Patient Dad">
+              </div>
+              <div class="polaroid-caption">"The world's most patient dad"</div>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="polaroid-frame" style="--rotation: 4deg;">
+              <div class="washi-tape blue-tape" style="top: -12px; right: 20px; transform: rotate(-6deg);"></div>
+              <div class="polaroid-img-container">
+                <img src="photo6.jpg" alt="Formal Wear">
+              </div>
+              <div class="polaroid-caption">"Evidence that we clean up nicely"</div>
+            </div>
+          </div>
+
+          <!-- Secret Envelopes (scattered at the bottom of left page) -->
+          <div class="secret-envelopes-section">
+            <h3 class="handwritten-subheading">Psst... Open Me</h3>
+            <div class="envelopes-row">
+              <!-- Envelope 1 -->
+              <div class="mini-envelope-container" id="secret-env-1" style="--rotation: -8deg;">
+                <div class="mini-envelope">
+                  <div class="mini-flap"></div>
+                  <div class="mini-pocket"></div>
+                  <div class="mini-letter">
+                    <p>"Thank you for giving us the best opportunities."</p>
+                  </div>
+                  <div class="mini-seal">1</div>
+                </div>
+              </div>
+              <!-- Envelope 2 -->
+              <div class="mini-envelope-container" id="secret-env-2" style="--rotation: 5deg;">
+                <div class="mini-envelope">
+                  <div class="mini-flap"></div>
+                  <div class="mini-pocket"></div>
+                  <div class="mini-letter">
+                    <p>"Thank you for showing up even when nobody noticed."</p>
+                  </div>
+                  <div class="mini-seal">2</div>
+                </div>
+              </div>
+              <!-- Envelope 3 -->
+              <div class="mini-envelope-container" id="secret-env-3" style="--rotation: -3deg;">
+                <div class="mini-envelope">
+                  <div class="mini-flap"></div>
+                  <div class="mini-pocket"></div>
+                  <div class="mini-letter">
+                    <p>"I won the dad lottery."</p>
+                  </div>
+                  <div class="mini-seal">3</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PAGE: Jar of Love, Coupon Book, Clothesline & Final message -->
+        <div class="scrapbook-page right-page">
+          <!-- Dried Flower pressed on side -->
+          <div class="decor-item pressed-leaf-right">
+            <svg viewBox="0 0 100 200" width="80" height="160">
+              <path d="M10,180 Q30,100 80,10" fill="none" stroke="#8d9c82" stroke-width="1.5"/>
+              <!-- Fern-like leaves -->
+              <path d="M30,140 Q10,130 15,120 Q25,125 35,135 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M42,120 Q65,115 60,105 Q50,110 40,118 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M43,100 Q25,90 30,80 Q40,85 45,95 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M53,82 Q75,77 70,68 Q60,72 50,80 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M54,65 Q38,55 42,48 Q50,52 52,60 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M62,50 Q80,45 75,38 Q67,40 60,47 Z" fill="#b4c0a8" opacity="0.8"/>
+            </svg>
+          </div>
+
+          <!-- Section 1: Jar of Reasons -->
+          <div class="reasons-jar-section">
+            <h2 class="handwritten-heading">Reasons I Love You Jar</h2>
+            <p class="handwritten-tag">Click the jar to pull out a note!</p>
+            
+            <div class="jar-interactive-container">
+              <!-- Jar SVG -->
+              <div class="mason-jar" id="mason-jar">
+                <svg viewBox="0 0 120 180" class="jar-svg">
+                  <!-- Jar Lid -->
+                  <rect x="35" y="10" width="50" height="8" rx="2" fill="#5a4637" stroke="#443327" stroke-width="1"/>
+                  <rect x="30" y="18" width="60" height="8" fill="#bfa37a" stroke="#5a4637" stroke-width="1"/>
+                  <!-- Jar Neck -->
+                  <path d="M 35,26 Q 30,35 25,45 L 25,50 L 95,50 L 95,45 Q 90,35 85,26 Z" fill="#d2e4eb" opacity="0.5" stroke="#aab8c6" stroke-width="1"/>
+                  <!-- Jar Body -->
+                  <path d="M 25,50 C 10,70 10,150 25,170 C 35,178 85,178 95,170 C 110,150 110,70 95,50 Z" fill="url(#jar-glass-grad)" stroke="#aab8c6" stroke-width="2" opacity="0.75"/>
+                  <!-- Lid String & Tag -->
+                  <path d="M 30,22 Q 60,32 90,22" fill="none" stroke="#9b3b3b" stroke-width="2"/>
+                  <path d="M 75,25 L 85,45 L 105,40 L 75,25 Z" fill="#f8f1e7" stroke="#5a4637" stroke-width="1"/>
+                  <text x="88" y="38" font-family="'Caveat', cursive" font-size="9" fill="#5a4637" transform="rotate(10 88 38)">For Dad</text>
+                  <!-- Glass Highlight -->
+                  <path d="M 22,70 C 18,90 18,130 24,150" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+                  
+                  <!-- Folded Notes inside the Jar (Visual) -->
+                  <g class="jar-notes-visual">
+                    <rect x="35" y="130" width="22" height="14" rx="2" fill="#f8f1e7" stroke="#5a4637" transform="rotate(-15 35 130)" opacity="0.9"/>
+                    <rect x="65" y="140" width="20" height="15" rx="2" fill="#aab8c6" stroke="#5a4637" transform="rotate(20 65 140)" opacity="0.9"/>
+                    <rect x="45" y="100" width="25" height="13" rx="2" fill="#b4c0a8" stroke="#5a4637" transform="rotate(5 45 100)" opacity="0.9"/>
+                    <rect x="30" y="80" width="20" height="15" rx="2" fill="#e8dcc8" stroke="#5a4637" transform="rotate(-40 30 80)" opacity="0.9"/>
+                    <rect x="70" y="95" width="24" height="12" rx="2" fill="#f8f1e7" stroke="#5a4637" transform="rotate(35 70 95)" opacity="0.9"/>
+                    <rect x="52" y="125" width="22" height="14" rx="2" fill="#b4c0a8" stroke="#5a4637" transform="rotate(-5 52 125)" opacity="0.9"/>
+                  </g>
+                  
+                  <!-- Definitions -->
+                  <defs>
+                    <radialGradient id="jar-glass-grad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+                      <stop offset="70%" stop-color="#e8f4f8" stop-opacity="0.4"/>
+                      <stop offset="100%" stop-color="#cbe0eb" stop-opacity="0.6"/>
+                    </radialGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <!-- Note Output Display (Drawn paper strip) -->
+              <div class="jar-note-display hidden" id="jar-note-display">
+                <div class="note-paper-strip">
+                  <div class="rip-edge-top"></div>
+                  <p id="jar-note-text">"You always answer my calls."</p>
+                  <div class="rip-edge-bottom"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Coupon Book -->
+          <div class="coupon-book-section">
+            <h2 class="handwritten-heading">Coupon Book</h2>
+            <p class="handwritten-tag">Tear off a coupon to redeem it!</p>
+            
+            <div class="coupons-stack">
+              <!-- Coupon 1 -->
+              <div class="coupon-ticket" id="coupon-1">
+                <div class="ticket-stub">
+                  <span class="stub-text">PAPA</span>
+                </div>
+                <div class="ticket-divider"></div>
+                <div class="ticket-body">
+                  <h3 class="ticket-title">VOUCHER</h3>
+                  <p class="ticket-offer">Get me Ice Cream</p>
+                  <p class="ticket-sub">Redeemable anytime, no questions asked.</p>
+                </div>
+              </div>
+
+              <!-- Coupon 2 -->
+              <div class="coupon-ticket" id="coupon-2">
+                <div class="ticket-stub">
+                  <span class="stub-text">PAPA</span>
+                </div>
+                <div class="ticket-divider"></div>
+                <div class="ticket-body">
+                  <h3 class="ticket-title">VOUCHER</h3>
+                  <p class="ticket-offer">Take me Shopping</p>
+                  <p class="ticket-sub">One day of pure patience and carrying bags.</p>
+                </div>
+              </div>
+
+              <!-- Coupon 3 -->
+              <div class="coupon-ticket" id="coupon-3">
+                <div class="ticket-stub">
+                  <span class="stub-text">PAPA</span>
+                </div>
+                <div class="ticket-divider"></div>
+                <div class="ticket-body">
+                  <h3 class="ticket-title">VOUCHER</h3>
+                  <p class="ticket-offer">Pay my Credit Card Bill</p>
+                  <p class="ticket-sub">A coupon for a very, very generous dad!</p>
+                </div>
+              </div>
+
+              <!-- Coupon 4 -->
+              <div class="coupon-ticket" id="coupon-4">
+                <div class="ticket-stub">
+                  <span class="stub-text">PAPA</span>
+                </div>
+                <div class="ticket-divider"></div>
+                <div class="ticket-body">
+                  <h3 class="ticket-title">VOUCHER</h3>
+                  <p class="ticket-offer">Get me a Mystery Gift</p>
+                  <p class="ticket-sub">Surprise me with something creative!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE SECTION (Clothesline across the desk underneath the book spread) -->
+      <div class="clothesline-section">
+        <h2 class="handwritten-heading timeline-title">Memory Timeline</h2>
+        <p class="handwritten-tag timeline-subtitle">Hanging some of our favourite memories...</p>
+        
+        <div class="clothesline-container">
+          <!-- Hanging Line -->
+          <div class="clothesline-wire"></div>
+          
+          <div class="hanging-items">
+            <!-- Item 1 -->
+            <div class="hanging-polaroid" style="--sway-delay: 0s;">
+              <div class="wooden-clothespin"></div>
+              <div class="polaroid-frame tiny-polaroid">
+                <div class="polaroid-img-container">
+                  <img src="photo7.jpg" alt="Memory 1">
+                </div>
+                <div class="polaroid-caption small-caption">"One of my favourite days"</div>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="hanging-polaroid" style="--sway-delay: 0.5s;">
+              <div class="wooden-clothespin"></div>
+              <div class="polaroid-frame tiny-polaroid">
+                <div class="polaroid-img-container">
+                  <img src="photo8.jpg" alt="Memory 2">
+                </div>
+                <div class="polaroid-caption small-caption">"Safe place"</div>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="hanging-polaroid" style="--sway-delay: 0.2s;">
+              <div class="wooden-clothespin"></div>
+              <div class="polaroid-frame tiny-polaroid">
+                <div class="polaroid-img-container">
+                  <img src="photo9.jpg" alt="Memory 3">
+                </div>
+                <div class="polaroid-caption small-caption">"The best stories start here"</div>
+              </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="hanging-polaroid" style="--sway-delay: 0.7s;">
+              <div class="wooden-clothespin"></div>
+              <div class="polaroid-frame tiny-polaroid">
+                <div class="polaroid-img-container">
+                  <img src="photo10.jpg" alt="Memory 4">
+                </div>
+                <div class="polaroid-caption small-caption">"Forever grateful"</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL PAGE (Torn notebook sheet laid out at the very bottom of the desk) -->
+      <div class="final-letter-sheet">
+        <div class="torn-notebook-page">
+          <!-- Pressed flowers attached to corners -->
+          <div class="pressed-flower-corner top-left">
+            <svg viewBox="0 0 100 100" width="50" height="50">
+              <path d="M10,90 Q40,60 90,10" fill="none" stroke="#7d8c72" stroke-width="2"/>
+              <circle cx="50" cy="50" r="12" fill="#c2b092" opacity="0.9"/>
+              <path d="M50,50 Q30,30 20,40 Q30,50 50,50 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M50,50 Q70,70 80,60 Q70,50 50,50 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M50,50 Q30,70 40,80 Q50,70 50,50 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M50,50 Q70,30 60,20 Q50,30 50,50 Z" fill="#b4c0a8" opacity="0.8"/>
+            </svg>
+          </div>
+          <div class="pressed-flower-corner top-right">
+            <svg viewBox="0 0 100 100" width="50" height="50" style="transform: scaleX(-1);">
+              <path d="M10,90 Q40,60 90,10" fill="none" stroke="#7d8c72" stroke-width="2"/>
+              <circle cx="50" cy="50" r="12" fill="#c2b092" opacity="0.9"/>
+              <path d="M50,50 Q30,30 20,40 Q30,50 50,50 Z" fill="#b4c0a8" opacity="0.8"/>
+              <path d="M50,50 Q70,70 80,60 Q70,50 50,50 Z" fill="#b4c0a8" opacity="0.8"/>
+            </svg>
+          </div>
+
+          <div class="final-letter-content">
+            <p class="final-quote">"No matter where life takes me,</p>
+            <p class="final-quote">there will always be a part of me</p>
+            <p class="final-quote">that looks for you first.</p>
+            <p class="final-tagline">Happy Father's Day, Papa ❤️"</p>
+          </div>
+
+          <!-- Bottom washi tape decoration -->
+          <div class="washi-tape floral-tape final-tape" style="bottom: -15px; left: 50%; transform: translateX(-50%) rotate(2deg);"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
